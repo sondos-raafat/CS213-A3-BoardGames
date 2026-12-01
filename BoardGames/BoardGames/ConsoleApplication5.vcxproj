@@ -142,7 +142,6 @@
   <ItemGroup>
     <ClCompile Include="..\..\..\..\..\..\Downloads\main.cpp" />
     <ClCompile Include="..\..\..\..\..\..\Downloads\XO_Game.cpp" />
-    <ClCompile Include="ConsoleApplication5.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\..\..\..\Downloads\BoardGame_Framework.h" />
