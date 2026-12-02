@@ -19,11 +19,15 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Infinity_Game(11).cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Numerical_Game(9).cpp" />
     <ClCompile Include="XO_Game.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BoardGame_Framework.h" />
+    <ClInclude Include="Infinity_Game(11).h" />
+    <ClInclude Include="Numerical_Game(9).h" />
     <ClInclude Include="XO_Game.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

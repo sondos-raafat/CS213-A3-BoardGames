@@ -21,12 +21,24 @@
     <ClCompile Include="XO_Game.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Numerical_Game(9).cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Infinity_Game(11).cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="XO_Game.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="BoardGame_Framework.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Numerical_Game(9).h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Infinity_Game(11).h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
