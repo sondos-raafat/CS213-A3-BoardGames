@@ -19,12 +19,12 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\..\..\..\Downloads\main.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\Downloads\XO_Game.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="XO_Game.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\..\..\..\Downloads\BoardGame_Framework.h" />
-    <ClInclude Include="..\..\..\..\..\..\Downloads\XO_Game.h" />
+    <ClInclude Include="BoardGame_Framework.h" />
+    <ClInclude Include="XO_Game.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
