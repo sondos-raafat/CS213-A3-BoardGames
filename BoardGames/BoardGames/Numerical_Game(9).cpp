@@ -12,7 +12,7 @@ namespace game
         if (played_numbers.find(symbol) != played_numbers.end()) {
             return false;
         }
-        bool is_even_turn = (move_index % 2 != 0);
+        bool is_even_turn = (move_index % 2 == 0);
         bool is_even_number = (symbol % 2 ==0);
         return is_even_turn == is_even_number;
     }

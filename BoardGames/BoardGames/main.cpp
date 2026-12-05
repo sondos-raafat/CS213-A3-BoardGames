@@ -1,42 +1,80 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+#include "Numerical_Game(9).h"
+#include "Infinity_Game.h"
 #include <iostream>
+#include <limits>
+#include <memory>
 
-void play_xo() {
-    auto ui = std::make_shared<XOConsoleUI>();
-    auto board = std::make_shared<XOBoard>();
+using namespace std;
+
+void runXO() {
+    auto ui = make_shared<XOConsoleUI>();
+    auto board = make_shared<XOBoard>();
     auto players = ui->setup_players();
 
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+void runNumerical() {
+    auto ui = make_shared<game::NumericalConsoleUI>();
+    auto board = make_shared<game::NumericalBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<int> engine(board, players, ui);
+    engine.run();
+}
+
+void runInfinity() {
+    auto ui = make_shared<games::InfinityConsoleUI>();
+    auto board = make_shared<games::InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
 }
 
 int main() {
-    while (true) {
-        std::cout << "\n==============================\n"
-            << "   FCAI Board Games Menu\n"
-            << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+    int choice;
 
-        int choice;
-        if (!(std::cin >> choice)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    while (true) {
+        cout << endl << "==============================" << endl;
+        cout << "   FCAI Board Games Menu" << endl;
+        cout << "==============================" << endl;
+        cout << "1. Classic X-O (3x3)" << endl;
+        cout << "2. Numerical Tic-Tac-Toe (9)" << endl;
+        cout << "3. Infinity Tic-Tac-Toe (11)" << endl;
+        cout << "0. Exit" << endl;
+        cout << "Choose a game: ";
+
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input. Please enter a number." << endl;
             continue;
         }
 
-        if (choice == 0) break;
+        if (choice == 0) {
+            cout << "Exiting..." << endl;
+            break;
+        }
 
         switch (choice) {
         case 1:
-            play_xo();
+            runXO();
+            break;
+        case 2:
+            runNumerical();
+            break;
+        case 3:
+            runInfinity();
             break;
         default:
-            std::cout << "Invalid choice. Try again.\n";
+            cout << "Invalid choice. Try again." << endl;
             break;
         }
     }
+
     return 0;
 }
