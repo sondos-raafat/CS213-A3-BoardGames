@@ -8,15 +8,18 @@
 
 using namespace std;
 
+// Runs the classic X-O game
 void runXO() {
-    auto ui = make_shared<XOConsoleUI>();
-    auto board = make_shared<XOBoard>();
-    auto players = ui->setup_players();
+    auto ui = make_shared<XOConsoleUI>();       // console interface
+    auto board = make_shared<XOBoard>();        // game board
+    auto players = ui->setup_players();         // ask for the two players
 
+    // The engine runs the game loop until someone wins or it is a draw
     bgf::GameEngine<char> engine(board, players, ui);
     engine.run();
 }
 
+// Runs the Numerical Tic-Tac-Toe game
 void runNumerical() {
     auto ui = make_shared<game::NumericalConsoleUI>();
     auto board = make_shared<game::NumericalBoard>();
@@ -26,6 +29,7 @@ void runNumerical() {
     engine.run();
 }
 
+// Runs the Infinity Tic-Tac-Toe game
 void runInfinity() {
     auto ui = make_shared<games::InfinityConsoleUI>();
     auto board = make_shared<games::InfinityBoard>();
@@ -38,6 +42,7 @@ void runInfinity() {
 int main() {
     int choice;
 
+    // Show the menu again and again until the user chooses to exit
     while (true) {
         cout << endl << "==============================" << endl;
         cout << "   FCAI Board Games Menu" << endl;
@@ -48,6 +53,7 @@ int main() {
         cout << "0. Exit" << endl;
         cout << "Choose a game: ";
 
+        // If the user typed something that is not a number, clear the error and ask again
         if (!(cin >> choice)) {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -55,11 +61,13 @@ int main() {
             continue;
         }
 
+        // 0 means exit the program
         if (choice == 0) {
             cout << "Exiting..." << endl;
             break;
         }
 
+        // Start the game the user chose
         switch (choice) {
         case 1:
             runXO();
