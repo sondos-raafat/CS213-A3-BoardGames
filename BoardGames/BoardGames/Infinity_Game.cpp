@@ -22,7 +22,7 @@ namespace games{
         ++n_moves;
         order.push_back({x, y});
 
-     if (order.size() > MAX_MOVES && !line_win(move.get_symbol())) { {
+     if (order.size() > MAX_MOVES && !line_win(move.get_symbol())) {
             auto [ox, oy] = order.front();
             order.pop_front();
             if (in_bounds(ox, oy)) board[ox][oy] = BLANK;
@@ -54,7 +54,7 @@ namespace games{
             p[i] = std::make_shared<bgf::RandomPlayer<char>>(name, syms[i]);
             else 
             p[i] = std::make_shared<bgf::Player<char>>(name, syms[i], t);
-        }
+        
         return p;
     }
 
