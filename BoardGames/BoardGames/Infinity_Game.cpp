@@ -22,7 +22,7 @@ namespace games{
         ++n_moves;
         order.push_back({x, y});
 
-        if (order.size() > MAX_MOVES) {
+     if (order.size() > MAX_MOVES && !line_win(move.get_symbol())) { {
             auto [ox, oy] = order.front();
             order.pop_front();
             if (in_bounds(ox, oy)) board[ox][oy] = BLANK;
@@ -50,7 +50,7 @@ namespace games{
             std::string label = "Player " + std::to_string(i + 1) + " (" + syms[i] + ")";
             std::string name = prompt_player_name(label);
             bgf::PlayerType t = prompt_player_type(label);
-            if (t == bgf::PlayerType::RANDOM)
+         if (t == bgf::PlayerType::RANDOM || t == bgf::PlayerType::AI) {
             p[i] = std::make_shared<bgf::RandomPlayer<char>>(name, syms[i]);
             else 
             p[i] = std::make_shared<bgf::Player<char>>(name, syms[i], t);
