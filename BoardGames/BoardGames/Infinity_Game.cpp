@@ -43,18 +43,18 @@ namespace games{
         return moves;
     }
     
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityConsoleUI::setup_players() {
+       std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityConsoleUI::setup_players() {
         std::array<std::shared_ptr<bgf::Player<char>>, 2> p;
         char syms[2] = {'X', 'O'};
         for (int i = 0; i < 2; ++i) {
             std::string label = "Player " + std::to_string(i + 1) + " (" + syms[i] + ")";
             std::string name = prompt_player_name(label);
             bgf::PlayerType t = prompt_player_type(label);
-         if (t == bgf::PlayerType::RANDOM || t == bgf::PlayerType::AI) {
-            p[i] = std::make_shared<bgf::RandomPlayer<char>>(name, syms[i]);
-            else 
-            p[i] = std::make_shared<bgf::Player<char>>(name, syms[i], t);
-        
+            if (t == bgf::PlayerType::RANDOM || t == bgf::PlayerType::AI)
+                p[i] = std::make_shared<bgf::RandomPlayer<char>>(name, syms[i]);
+            else
+                p[i] = std::make_shared<bgf::Player<char>>(name, syms[i], t);
+        }
         return p;
     }
 
