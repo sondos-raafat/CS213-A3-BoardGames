@@ -14,7 +14,7 @@ namespace game
         }
         bool is_even_turn = (move_index % 2 == 0);
         bool is_even_number = (symbol % 2 ==0);
-        return is_even_turn == is_even_number;
+        return is_even_turn != is_even_number;
     }
        bool NumericalBoard::line_sums_to_target(int a, int b, int c)const{
         return(a !=blank && b != blank && c != blank ) && ((a + b + c) == target_sum);
@@ -84,21 +84,21 @@ namespace game
     }
 
     std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
-        std::string name1 = prompt_player_name("Player 1 (Even: 2,4,6,8)");
+        std::string name1 = prompt_player_name("Player 1 (Odd: 1,3,5,7,9)");
         bgf::PlayerType type1 = prompt_player_type("Player 1");
-        std::string name2 = prompt_player_name("Player 2 (Odd: 1,3,5,7,9)");
+        std::string name2 = prompt_player_name("Player 2 (Even: 2,4,6,8)");
         bgf::PlayerType type2 = prompt_player_type("Player 2");
 
         auto make_player = [](const std::string& name, int default_symbol,
                               bgf::PlayerType type)
             -> std::shared_ptr<bgf::Player<int>> {
-            if (type == bgf::PlayerType::RANDOM) {
+          if (type == bgf::PlayerType::RANDOM || type == bgf::PlayerType::AI) {
                 return std::make_shared<bgf::RandomPlayer<int>>(name, default_symbol);
             }
             return std::make_shared<bgf::Player<int>>(name, default_symbol, type);
         };
 
-        return { make_player(name1, 2, type1), make_player(name2, 1, type2) };
+        return { make_player(name1, 1, type1), make_player(name2, 2, type2) };
     }
 
     std::optional<bgf::Move<int>> NumericalConsoleUI::get_human_move(const bgf::Player<int>& player) {
