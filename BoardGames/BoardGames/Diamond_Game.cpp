@@ -1,6 +1,7 @@
 #include "Diamond_Game.h"
 #include <cmath>
 #include <iostream>
+#include <algorithm>
 
 // DiamondBoard 
 
@@ -145,28 +146,17 @@ int DiamondAIPlayer::minimax(bgf::Board<char>& sim_board, int depth, bool is_my_
         return evaluate_board(sim_board);
     }
 
-    if (is_my_turn) {
-        int best = -10000;
-        std::vector<bgf::Move<char>> moves = sim_board.get_valid_moves(my_sym);
-        for (const auto& m : moves) {
-            sim_board.update_board(m);
-            int score = minimax(sim_board, depth + 1, false);
-            sim_board.undo_move(m);
-            if (score > best) best = score;
-        }
-        return best;
+    char current = is_my_turn ? my_sym : opp_sym;   
+    int best = is_my_turn ? -10000 : 10000;         
+
+    for (const auto& m : sim_board.get_valid_moves(current)) {
+        sim_board.update_board(m);                 
+        int score = minimax(sim_board, depth + 1, !is_my_turn);
+        sim_board.undo_move(m);                     
+
+        best = is_my_turn ? std::max(best, score) : std::min(best, score);
     }
-    else {
-        int best = 10000;
-        std::vector<bgf::Move<char>> moves = sim_board.get_valid_moves(opp_sym);
-        for (const auto& m : moves) {
-            sim_board.update_board(m);
-            int score = minimax(sim_board, depth + 1, true);
-            sim_board.undo_move(m);
-            if (score < best) best = score;
-        }
-        return best;
-    }
+    return best;   
 }
 
 std::optional<bgf::Move<char>> DiamondAIPlayer::choose_move() {
