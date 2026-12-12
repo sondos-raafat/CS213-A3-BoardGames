@@ -40,13 +40,9 @@ bool MemoryBoard::is_draw(const bgf::Player<char>& player) const {
 std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const {
     std::vector<std::vector<char>> hidden_board = board;
 
-    for (int i = 0; i < 3; i++) {
-        for (int j = 0; j < 3; j++) {
-            if (hidden_board[i][j] != ' ') {
-                hidden_board[i][j] = '#';
-            }
-        }
-    }
+       for (auto& row : hidden_board)
+        for (char& cell : row)
+            if (cell != ' ') cell = '#';
     return hidden_board;
 }
 
@@ -80,6 +76,11 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> MemoryConsoleUI::setup_players
 
         if (choice == 2) {
             players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, symbols[i]);
+        }
+                    if (std::cin.fail()) {
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            choice = 1;
         }
         else {
             players[i] = std::make_shared<bgf::Player<char>>(name, symbols[i], bgf::PlayerType::HUMAN);
